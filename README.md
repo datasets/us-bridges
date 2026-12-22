@@ -12,7 +12,7 @@ The figures are from June 2025, the newest the Bureau of Transportation Statisti
 
 ## Data
 
-- `data/by-state.csv`: one row for each state, the District of Columbia, Puerto Rico, Guam and the US Virgin Islands, with the number of bridges, how many are `good`, `fair` and `poor`, and `poor_share`. `poor_deck_share` does the same by deck area, so a long bridge counts for more.
+- `data/by-state.csv`: one row for each state, the District of Columbia, Puerto Rico and the US Virgin Islands, with the number of bridges, how many are `good`, `fair` and `poor`, and `poor_share`. `poor_deck_share` does the same by deck area, so a long bridge counts for more.
 - `data/by-county.csv`: the same counts for about 3,200 counties.
 - `data/by-decade-built.csv`: the same counts by the decade the bridge was built.
 - `data/poor-bridges.csv`: every bridge in poor condition, with the road it carries, what it crosses, year built, daily traffic, position and whether it is open.
