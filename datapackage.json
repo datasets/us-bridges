@@ -1,0 +1,695 @@
+{
+  "name": "us-bridges",
+  "title": "US Bridge Condition by State and County",
+  "description": "How many of America's 624,000 road bridges are in good, fair and poor condition, by state, county and age, with a list of every poor one. In Iowa nearly one in five is poor; in Texas about one in eighty.",
+  "keywords": [
+    "bridges in poor condition",
+    "us bridge condition",
+    "structurally deficient bridges",
+    "national bridge inventory",
+    "bridges by state",
+    "bridge safety",
+    "infrastructure data",
+    "iowa bridges",
+    "bridges by county"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "US Public Domain",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Federal Highway Administration, National Bridge Inventory, published by the Bureau of Transportation Statistics",
+      "path": "https://geodata.bts.gov/datasets/national-bridge-inventory"
+    },
+    {
+      "title": "US Census Bureau, county names and codes, 2020",
+      "path": "https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "quarterly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 900,
+    "gate": {
+      "minRows": 52,
+      "key": "state_code",
+      "maxKeyLoss": 1,
+      "resources": {
+        "data/by-county.csv": {
+          "minRows": 3100,
+          "key": "county_fips"
+        },
+        "data/by-decade-built.csv": {
+          "minRows": 14,
+          "key": "decade"
+        },
+        "data/poor-bridges.csv": {
+          "minRows": 30000,
+          "key": "bridge_id",
+          "maxKeyLoss": 15000
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "path": "data/by-state.csv",
+      "name": "by-state",
+      "title": "Bridges by condition, one row per state",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "state_code"
+        ],
+        "fields": [
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State, District of Columbia or territory."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter code."
+          },
+          {
+            "name": "type",
+            "type": "string",
+            "description": "state (the District of Columbia included) or territory.",
+            "constraints": {
+              "enum": [
+                "state",
+                "territory"
+              ]
+            }
+          },
+          {
+            "name": "bridges",
+            "type": "integer",
+            "description": "Number of bridges, all conditions.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "good",
+            "type": "integer",
+            "description": "Bridges in good condition: every main part rated 7 or more out of 9.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fair",
+            "type": "integer",
+            "description": "Bridges in fair condition: the worst part rated 5 or 6.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "poor",
+            "type": "integer",
+            "description": "Bridges in poor condition: the worst part rated 4 or less.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "poor_share",
+            "type": "number",
+            "description": "Bridges in poor condition as a share of all bridges, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "deck_area_m2",
+            "type": "integer",
+            "description": "Total deck area of all bridges, in square metres.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "poor_deck_share",
+            "type": "number",
+            "description": "Share of the deck area that is on bridges in poor condition, %. Counts a long bridge for more than a short one.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/by-county.csv",
+      "name": "by-county",
+      "title": "Bridges by condition, one row per county",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "county_fips"
+        ],
+        "fields": [
+          {
+            "name": "county_fips",
+            "type": "string",
+            "description": "Five-digit federal county code."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County, parish, borough or city."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter code of the state or territory."
+          },
+          {
+            "name": "bridges",
+            "type": "integer",
+            "description": "Number of bridges, all conditions.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "good",
+            "type": "integer",
+            "description": "Bridges in good condition: every main part rated 7 or more out of 9.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fair",
+            "type": "integer",
+            "description": "Bridges in fair condition: the worst part rated 5 or 6.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "poor",
+            "type": "integer",
+            "description": "Bridges in poor condition: the worst part rated 4 or less.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "poor_share",
+            "type": "number",
+            "description": "Bridges in poor condition as a share of all bridges, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/by-decade-built.csv",
+      "name": "by-decade-built",
+      "title": "Bridges by condition and decade built",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "decade"
+        ],
+        "fields": [
+          {
+            "name": "decade",
+            "type": "integer",
+            "description": "First year of the decade; 1890 stands for everything built before 1900."
+          },
+          {
+            "name": "built",
+            "type": "string",
+            "description": "The decade in words."
+          },
+          {
+            "name": "bridges",
+            "type": "integer",
+            "description": "Number of bridges, all conditions.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "good",
+            "type": "integer",
+            "description": "Bridges in good condition: every main part rated 7 or more out of 9.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "fair",
+            "type": "integer",
+            "description": "Bridges in fair condition: the worst part rated 5 or 6.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "poor",
+            "type": "integer",
+            "description": "Bridges in poor condition: the worst part rated 4 or less.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "poor_share",
+            "type": "number",
+            "description": "Bridges in poor condition as a share of all bridges, %.",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/poor-bridges.csv",
+      "name": "poor-bridges",
+      "title": "Every bridge in poor condition, one row each",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "bridge_id"
+        ],
+        "fields": [
+          {
+            "name": "bridge_id",
+            "type": "string",
+            "description": "State code and structure number together, unique to each bridge."
+          },
+          {
+            "name": "state_code",
+            "type": "string",
+            "description": "Two-letter code of the state or territory."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County, parish, borough or city. Blank if the source gives no county."
+          },
+          {
+            "name": "county_fips",
+            "type": "string",
+            "description": "Five-digit federal county code."
+          },
+          {
+            "name": "structure_number",
+            "type": "string",
+            "description": "The state's own number for the bridge."
+          },
+          {
+            "name": "carries",
+            "type": "string",
+            "description": "What the bridge carries, usually a road, as the state wrote it."
+          },
+          {
+            "name": "crosses",
+            "type": "string",
+            "description": "What the bridge crosses, as the state wrote it."
+          },
+          {
+            "name": "location",
+            "type": "string",
+            "description": "Where it is, as the state wrote it."
+          },
+          {
+            "name": "year_built",
+            "type": "integer",
+            "description": "Year built. Some old ones are estimates."
+          },
+          {
+            "name": "year_rebuilt",
+            "type": "integer",
+            "description": "Year of the last major rebuild. Blank if none."
+          },
+          {
+            "name": "daily_traffic",
+            "type": "integer",
+            "description": "Average vehicles a day. A few are obvious typing errors in the source; see the README.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "traffic_year",
+            "type": "integer",
+            "description": "Year the traffic was counted or estimated."
+          },
+          {
+            "name": "lanes",
+            "type": "integer",
+            "description": "Traffic lanes on the bridge."
+          },
+          {
+            "name": "length_m",
+            "type": "number",
+            "description": "Length in metres.",
+            "constraints": {
+              "minimum": 0
+            }
+          },
+          {
+            "name": "lowest_rating",
+            "type": "integer",
+            "description": "The worst rating of the deck, superstructure, substructure or culvert, from 0 (failed) to 4 (poor).",
+            "constraints": {
+              "minimum": 0,
+              "maximum": 4
+            }
+          },
+          {
+            "name": "open_status",
+            "type": "string",
+            "description": "Whether the bridge is open, limited or closed."
+          },
+          {
+            "name": "latitude",
+            "type": "number",
+            "description": "Latitude in degrees. Blank where the source's position is not usable."
+          },
+          {
+            "name": "longitude",
+            "type": "number",
+            "description": "Longitude in degrees."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "poor-share-by-state",
+      "title": "Nearly one in five bridges in Iowa is in poor condition, the highest share of any state",
+      "description": "Share of road bridges rated poor in June 2025, in the 15 states with the highest shares. The dashed line is the whole country, 7%. Poor means at least one main part is badly worn, not that the bridge is about to fall. Half of Iowa's poor bridges carry fewer than 40 vehicles a day.",
+      "resources": [
+        "by-state"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 430,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.bridges)",
+            "as": "n"
+          },
+          {
+            "calculate": "toNumber(datum.poor)",
+            "as": "p"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "sum",
+                "field": "n",
+                "as": "N"
+              },
+              {
+                "op": "sum",
+                "field": "p",
+                "as": "P"
+              }
+            ]
+          },
+          {
+            "calculate": "100 * datum.p / datum.n",
+            "as": "s"
+          },
+          {
+            "calculate": "100 * datum.P / datum.N",
+            "as": "us"
+          },
+          {
+            "filter": "datum.type === 'state'"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "r"
+              }
+            ],
+            "sort": [
+              {
+                "field": "s",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.r <= 15"
+          },
+          {
+            "calculate": "format(datum.s, '.0f') + '% (' + format(datum.p, ',') + ' of ' + format(datum.n, ',') + ')'",
+            "as": "lab"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "title": null,
+                "sort": {
+                  "field": "s",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "axis": {
+                  "labelFontSize": 12,
+                  "labelLimit": 160,
+                  "ticks": false,
+                  "domain": false
+                }
+              },
+              "x": {
+                "field": "s",
+                "type": "quantitative",
+                "title": "Bridges in poor condition (% of all bridges)",
+                "scale": {
+                  "domain": [
+                    0,
+                    24
+                  ]
+                },
+                "axis": {
+                  "tickCount": 5,
+                  "grid": false
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.state === 'Iowa'",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "state",
+                  "title": "State"
+                },
+                {
+                  "field": "n",
+                  "title": "Bridges",
+                  "format": ",d"
+                },
+                {
+                  "field": "p",
+                  "title": "Poor",
+                  "format": ",d"
+                },
+                {
+                  "field": "s",
+                  "title": "Poor (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 6,
+              "fontSize": 12,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "state",
+                "type": "nominal",
+                "sort": {
+                  "field": "s",
+                  "op": "max",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "s",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "lab"
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "rule",
+              "strokeDash": [
+                4,
+                4
+              ],
+              "color": "#4b5563"
+            },
+            "encoding": {
+              "x": {
+                "field": "us",
+                "type": "quantitative",
+                "aggregate": "mean"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "poor-share-by-age",
+      "title": "Three in ten bridges from the 1900s and 1910s are in poor condition, against one in 100 from the 2000s",
+      "description": "Share of US road bridges rated poor in June 2025, by the decade they were built. Half of all the poor ones were built before 1959. The oldest bridges still in use are the ones that lasted or were rebuilt, so this doesn't show how fast a typical bridge wears out.",
+      "resources": [
+        "by-decade-built"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.poor_share)",
+            "as": "s"
+          },
+          {
+            "calculate": "toNumber(datum.bridges)",
+            "as": "n"
+          },
+          {
+            "calculate": "toNumber(datum.decade)",
+            "as": "d"
+          },
+          {
+            "calculate": "(datum.s < 1 ? format(datum.s, '.1f') : format(datum.s, '.0f')) + '%'",
+            "as": "lab"
+          }
+        ],
+        "encoding": {
+          "x": {
+            "field": "built",
+            "type": "ordinal",
+            "title": "Built",
+            "sort": {
+              "field": "d",
+              "op": "min",
+              "order": "ascending"
+            },
+            "axis": {
+              "labelAngle": 0,
+              "ticks": false,
+              "labelFontSize": 11,
+              "labelExpr": "split(replace(datum.label, 'before ', 'before\\n'), '\\n')"
+            }
+          },
+          "y": {
+            "field": "s",
+            "type": "quantitative",
+            "title": "Bridges in poor condition (%)",
+            "axis": {
+              "tickCount": 5
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.d === 1900 || datum.d === 1910",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "built",
+                  "title": "Built"
+                },
+                {
+                  "field": "n",
+                  "title": "Bridges",
+                  "format": ",d"
+                },
+                {
+                  "field": "s",
+                  "title": "Poor (%)",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -8,
+              "fontSize": 12
+            },
+            "encoding": {
+              "text": {
+                "field": "lab"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

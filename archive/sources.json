@@ -1,0 +1,35 @@
+{
+ "retrieved": "2026-12-23",
+ "layer": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0",
+ "counties": "https://www2.census.gov/geo/docs/reference/codes2020/national_county2020.txt",
+ "bridges": 624193,
+ "edited": "2025-08-11",
+ "description": "The National Bridge Inventory dataset is as of June 20, 2025 from the Federal Highway Administration (FHWA) and is part of the U.S. Department of Transportation (USDOT)/Bureau of Transportation Statistics (BTS) National Transportation Atlas Database (NTAD).",
+ "files": [
+  {
+   "name": "by-state.csv",
+   "rows": 159,
+   "sha256": "5ae0e181da5172542f68fe37adc126263bfb230b47d0f3b813f7bfe92fa846aa"
+  },
+  {
+   "name": "by-county.csv",
+   "rows": 9294,
+   "sha256": "dc29661a41ce55a3c98ea703a3d1d865ef8084f31bcc2887ed4e7ba20ec57b71"
+  },
+  {
+   "name": "by-year.csv",
+   "rows": 598,
+   "sha256": "ff97204e0233fc8efab0646cbb71cf6456c12d03a053e006a80692c5c0bf52e3"
+  },
+  {
+   "name": "poor.csv",
+   "rows": 41685,
+   "sha256": "02c355a21504ad6a993189df1a79731ebfe54f42113a04b99c178588b2c428d4"
+  },
+  {
+   "name": "counties.csv",
+   "rows": 3235,
+   "sha256": "317242be62372e09bc004e77f95ecca4ac49a4e6f075c687deeee61be911e717"
+  }
+ ]
+}
