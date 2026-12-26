@@ -505,12 +505,18 @@
                 "scale": {
                   "domain": [
                     0,
-                    24
+                    34
                   ]
                 },
                 "axis": {
-                  "tickCount": 5,
-                  "grid": false
+                  "grid": false,
+                  "values": [
+                    0,
+                    5,
+                    10,
+                    15,
+                    20
+                  ]
                 }
               },
               "color": {
