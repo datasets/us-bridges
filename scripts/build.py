@@ -5,7 +5,7 @@ by-state.csv, by-county.csv and by-decade-built.csv: bridges in good, fair and p
 poor-bridges.csv: every bridge in poor condition. Stops if the grouped totals don't agree with each other
 and with the list, if a code is unknown, or if the inventory shrinks a lot.
 """
-import collections, csv, json, pathlib
+import collections, csv, html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STATES = {s.split(":")[0]: s.split(":")[1] for s in """AL:Alabama AK:Alaska AZ:Arizona AR:Arkansas CA:California CO:Colorado
@@ -22,6 +22,15 @@ OPEN = {"A": "open", "B": "open, weight limit recommended but not posted", "D": 
 
 def stop(message):
     raise SystemExit("build: " + message)
+
+
+# The inventory's text fields hold some HTML codes (P&amp;L RAILWAY, 50&#39; W., RIO CA&#209;AS): turn them back into
+# the characters they stand for. Only full codes are touched, so "US 11&15; STATE.RD" and "C&O CANAL" stay as they are.
+ENTITY = re.compile(r"&(?:amp|quot|apos|lt|gt|#\d{2,4});")
+
+
+def unescape(text):
+    return ENTITY.sub(lambda m: html.unescape(m.group(0)), text)
 
 
 def load(name):
@@ -101,7 +110,7 @@ for r in load("poor.csv"):
     if not (13 < lat < 72 and (lon < -64 or lon > 140)):
         where = ["", ""]
         bad["no usable position"] += 1
-    clean = lambda c: " ".join(r[c].replace("*", " ").strip(" '\"").split())
+    clean = lambda c: " ".join(unescape(r[c]).replace("*", " ").strip(" '\"").split())
     rebuilt = r["YEAR_RECONSTRUCTED_106"] if int(r["YEAR_RECONSTRUCTED_106"] or 0) > 1600 else ""
     c = r["STATE_CODE_001"] + (r["COUNTY_CODE_003"] or "").zfill(3)
     poor.append([f"{st}-{key[1]}", st, counties.get(c, ""), c if c in counties else "", key[1], clean("FACILITY_CARRIED_007"), clean("FEATURES_DESC_006A"),

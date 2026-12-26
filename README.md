@@ -22,7 +22,7 @@ The figures are from June 2025, the newest the Bureau of Transportation Statisti
 - **Poor does not mean unsafe.** Inspectors rate the deck, the beams or arches, the supports or the culvert from 0 to 9, and [the worst rating decides](https://www.law.cornell.edu/cfr/text/23/490.409): 7 or more is good, 5 or 6 fair, 4 or less poor. A poor bridge needs repair and closer watching. [Federal rules](https://www.law.cornell.edu/cfr/text/23/650.313) require a bridge that can't carry legal loads to be posted with a weight limit or closed. About 200 poor bridges are listed as needing a limit that had not yet been put up.
 - **Only bridges on public roads and longer than 20 feet (6 metres) are counted,** so most footbridges and railway bridges are left out, as are small culverts.
 - **Traffic figures are rough.** They come from different years, closed bridges keep the traffic they had before, and a few figures are plainly wrong. One small two-lane bridge in West Virginia is listed with 600,500 vehicles a day.
-- **Names are as each state typed them,** often shortened. Structure numbers are the state's own.
+- **Names are as each state typed them,** often shortened. Structure numbers are the state's own. In 10 Puerto Rico names the inventory has ¥ where the name has Ñ (CA¥O for CAÑO); these are kept as published.
 - **Two bridges have no county** and are left out of the county file. Eight counties have no bridges listed, so they have no row.
 
 ## Source and licence
