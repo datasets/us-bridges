@@ -38,7 +38,7 @@
     "gate": {
       "minRows": 52,
       "key": "state_code",
-      "maxKeyLoss": 1,
+      "maxKeyLoss": 0.0189,
       "resources": {
         "data/by-county.csv": {
           "minRows": 3100,
@@ -51,7 +51,7 @@
         "data/poor-bridges.csv": {
           "minRows": 30000,
           "key": "bridge_id",
-          "maxKeyLoss": 15000
+          "maxKeyLoss": 0.3599
         }
       }
     }
